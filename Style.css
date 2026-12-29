@@ -146,11 +146,12 @@ nav ul li a:hover {
 
 /* Description Text */
 .projects-section p {
-    color: white !important;
+    color: #FFFFFFF !important;
     font-size: 22px;
     line-height: 1.9;
     max-width: 700px;
     margin: 15px auto;
+    text-align: center;
 }
 
 /* Coming Soon */
@@ -170,12 +171,5 @@ nav ul li a:hover {
     border-radius: 25px;
     font-size: 17px;
 }
-
-.projects-section p {
-    color: #FFFFFF !important;
-    font-size: 22px !important;
-    text-align: center !important;
-}
-
 
 
