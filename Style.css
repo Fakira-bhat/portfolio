@@ -7,9 +7,10 @@
 }
 
 /* Body */
-body {
+body body {
     font-family: Arial, sans-serif;
-    background-color: #fff7fa;
+    background: linear-gradient(135deg, #f4efff, #ffffff, #eee8ff);
+    color: #25243a;
 }
 
 /* Navigation */
