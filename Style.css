@@ -153,7 +153,6 @@ body {
 }
 
 /* Heading */
-
 .projects-section h1 {
     color: #49356B;
     font-size: 44px;
@@ -161,7 +160,6 @@ body {
 }
 
 /* Main Paragraph */
-
 .projects-section p {
     color: #FFFFFF !important;
     font-size: 24px !important;
@@ -174,7 +172,6 @@ body {
 }
 
 /* Coming Soon */
-
 .projects-section h3 {
     color: #8055B8;
     font-size: 38px;
@@ -182,7 +179,6 @@ body {
 }
 
 /* Home Button */
-
 .projects-section a {
     background-color: #70519A;
     color: #FFFFFF !important;
