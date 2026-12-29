@@ -171,6 +171,11 @@ nav ul li a:hover {
     font-size: 17px;
 }
 
+.projects-section p {
+    color: #FFFFFF !important;
+    font-size: 22px !important;
+    text-align: center !important;
+}
 
 
 
