@@ -124,52 +124,72 @@ nav ul li a:hover {
 }
 
 
-/* Projects Page Design */
+/* PROJECTS PAGE */
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background-color: #E6DDF5 !important;
+    font-family: Arial, sans-serif;
+}
+
 .projects-section {
     min-height: 100vh;
+    width: 100%;
     background-color: #E6DDF5 !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     text-align: center;
-    padding: 30px 20px;
-    box-sizing: border-box;
+    padding: 40px 20px;
 }
 
-/* Main Heading */
+/* Heading */
+
 .projects-section h1 {
     color: #49356B;
     font-size: 44px;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
 }
 
-/* Description Text */
+/* Main Paragraph */
+
 .projects-section p {
     color: #FFFFFF !important;
-    font-size: 22px;
-    line-height: 1.9;
-    max-width: 700px;
-    margin: 15px auto;
+    font-size: 24px !important;
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 750px;
+    width: 100%;
+    margin: 20px auto;
     text-align: center;
 }
 
 /* Coming Soon */
+
 .projects-section h3 {
     color: #8055B8;
-    font-size: 36px;
+    font-size: 38px;
     margin: 25px 0;
 }
 
-/* Back to Home Button */
+/* Home Button */
+
 .projects-section a {
-    display: inline-block;
     background-color: #70519A;
-    color: white;
+    color: #FFFFFF !important;
+    padding: 14px 30px;
+    border-radius: 30px;
     text-decoration: none;
-    padding: 13px 28px;
-    border-radius: 25px;
-    font-size: 17px;
+    font-size: 18px;
+    margin-top: 15px;
 }
-
-
