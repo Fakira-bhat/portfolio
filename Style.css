@@ -168,4 +168,14 @@ nav ul li a:hover {
     font-size: 16px;
 }
 
+html, body {
+    background-color: #E6DDF5 !important;
+    background-image: none !important;
+}
+
+.projects-section {
+    background-color: #E6DDF5 !important;
+    min-height: 100vh;
+}
+
 
