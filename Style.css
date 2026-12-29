@@ -161,13 +161,11 @@ body {
 
 /* Main Paragraph */
 .projects-section p {
-    color: #FFFFFF !important;
-    font-size: 24px !important;
-    font-weight: 500;
+    color: #252044 !important;
+    font-size: 24px;
+    font-weight: 600;
     line-height: 1.8;
     max-width: 750px;
-    width: 100%;
-    margin: 20px auto;
     text-align: center;
 }
 
