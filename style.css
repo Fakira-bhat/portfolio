@@ -5,10 +5,10 @@
     box-sizing: border-box;
 }
 
-body {
+body {body {
     font-family: Arial, sans-serif;
-    background: #f7f5ff;
-    color: #20213a;
+    background: linear-gradient(135deg, #f4efff, #ffffff, #eee8ff);
+    color: #25243a;
 }
 
 header {
