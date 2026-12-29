@@ -119,42 +119,43 @@ section h2 {
     .hero h2 {
         font-size: 19px;
     }
-}
-</body>
-</html>
 
 
 /* Projects Page Design */
 
 .projects-section {
     min-height: 100vh;
-    background-color: #E6DDF5;
+    background-color: #E6DDF5 !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 80px 20px;
-    font-family: Arial, sans-serif;
+    padding: 30px 20px;
+    box-sizing: border-box;
 }
 
 /* Main Heading */
 .projects-section h1 {
     color: #49356B;
-    font-size: 42px;
+    font-size: 44px;
     margin-bottom: 20px;
 }
 
-/* Description */
+/* Description Text */
 .projects-section p {
-    color: #514568;
-    font-size: 18px;
-    line-height: 1.8;
-    max-width: 600px;
-    margin: 20px auto;
+    color: white !important;
+    font-size: 22px;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: 15px auto;
 }
 
 /* Coming Soon */
 .projects-section h3 {
     color: #8055B8;
-    font-size: 32px;
-    margin: 35px 0;
+    font-size: 36px;
+    margin: 25px 0;
 }
 
 /* Back to Home Button */
@@ -163,8 +164,8 @@ section h2 {
     background-color: #70519A;
     color: white;
     text-decoration: none;
-    padding: 12px 25px;
+    padding: 13px 28px;
     border-radius: 25px;
-    font-size: 16px;
+    font-size: 17px;
 }
 
