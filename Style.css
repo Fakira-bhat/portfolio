@@ -128,12 +128,10 @@ nav ul li a:hover {
     width: 100%;
     padding: 50px 20px;
     background-color: #000000 !important;
-
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     text-align: center;
     box-sizing: border-box;
 }
