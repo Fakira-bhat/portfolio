@@ -136,14 +136,14 @@ html, body {
 }
 
 body {
-    background-color: #DCE8E5 !important;
+    background-color: #FFFFFF !important;
     font-family: Arial, sans-serif;
 }
 
 .projects-section {
     min-height: 100vh;
     width: 100%;
-    background-color: #DCE8E5 !important;
+    background-color: #FFFFFF !important;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -178,7 +178,7 @@ body {
 
 /* Home Button */
 .projects-section a {
-    background-color: #DCE8E5 !important;
+    background-color: #FFFFFF !important;
     color: #FFFFFF !important;
     padding: 14px 30px;
     border-radius: 30px;
