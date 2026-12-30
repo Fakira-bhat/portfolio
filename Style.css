@@ -172,3 +172,45 @@ nav ul li a:hover {
     text-align: center;
     margin-top: 30px;
 }
+        
+.projects {
+    background-color: #E6DDF5;
+    min-height: 100vh;
+    text-align: center;
+    padding: 30px;
+}
+
+.projects h1 {
+    color: #49356B;
+    font-size: 35px;
+}
+
+.projects p {
+    color: #49356B;
+    font-size: 17px;
+}
+
+.project-box {
+    background-color: white;
+    padding: 20px;
+    margin: 30px auto;
+    max-width: 450px;
+    border-radius: 15px;
+}
+
+.project-box h2 {
+    color: #70519A;
+}
+
+.project-box a {
+    background-color: #70519A;
+    color: white;
+    padding: 10px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+.projects > a {
+    color: #70519A;
+    font-size: 18px;
+}
