@@ -4,95 +4,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Study Planner</title>
+    <title>All-in-One Study Planner</title>
     <link rel="stylesheet" href="study-style.css">
 </head>
-
 <body>
 
 <header>
-    <h1>Study Planner</h1>
-    <p>Plan your day, make it productive!</p>
+    <h1>My Study Planner</h1>
+    <p>Learn • Plan • Achieve</p>
 </header>
 
 <nav>
     <a href="#home">Home</a>
     <a href="#subjects">Subjects</a>
-    <a href="#tasks">My Tasks</a>
-    <a href="#progress">Progress</a>
+    <a href="#study-area">My Study Space</a>
 </nav>
 
 <main>
+    <section class="welcome" id="home">
+        <h2>Welcome, Student! 💜</h2>
+        <p>Your little steps today create a brighter tomorrow.</p>
 
-<section class="welcome" id="home">
-    <h2>Welcome, Student!</h2>
-    <p>Small steps every day lead to big achievements.</p>
-</section>
+        <label for="classSelect">Choose Your Class</label>
+        <select id="classSelect">
+            <option value="Class 2">Class 2</option>
+            <option value="Class 3">Class 3</option>
+            <option value="Class 4">Class 4</option>
+            <option value="Class 5">Class 5</option>
+            <option value="Class 6">Class 6</option>
+            <option value="Class 7">Class 7</option>
+            <option value="Class 8">Class 8</option>
+            <option value="Class 9">Class 9</option>
+            <option value="Class 10">Class 10</option>
+            <option value="Class 11">Class 11</option>
+            <option value="Class 12">Class 12</option>
+        </select>
+    </section>
 
+    <section id="subjects">
+        <h2>Explore All Subjects</h2>
+        <p class="hint">Choose any subject to open your personal study space.</p>
 
-<section id="subjects">
-    <h2>My Subjects</h2>
+        <div id="subjectContainer" class="subject-container"></div>
+    </section>
 
-    <div class="subject-container">
+    <section id="study-area" class="study-area">
+        <h2 id="selectedSubject">Your Study Space</h2>
+        <p id="selectedClass">Choose a subject above to get started.</p>
 
-        <div class="card"><h3>English</h3><p>Reading and Writing</p></div>
-        <div class="card"><h3>English Grammar</h3><p>Grammar Practice</p></div>
-        <div class="card"><h3>Urdu</h3><p>Language and Literature</p></div>
-        <div class="card"><h3>Kashmiri</h3><p>Kashmiri Language</p></div>
-        <div class="card"><h3>Hindi</h3><p>Language Learning</p></div>
-        <div class="card"><h3>Mathematics</h3><p>Numbers and Practice</p></div>
-        <div class="card"><h3>Science</h3><p>Science Concepts</p></div>
-        <div class="card"><h3>Physics</h3><p>Motion and Energy</p></div>
-        <div class="card"><h3>Chemistry</h3><p>Elements and Reactions</p></div>
-        <div class="card"><h3>Biology</h3><p>Living Things</p></div>
-        <div class="card"><h3>History</h3><p>Past Events</p></div>
-        <div class="card"><h3>Geography</h3><p>Earth and Places</p></div>
-        <div class="card"><h3>Political Science</h3><p>Government and Politics</p></div>
-        <div class="card"><h3>Civics</h3><p>Rights and Duties</p></div>
-        <div class="card"><h3>Economics</h3><p>Money and Economy</p></div>
-        <div class="card"><h3>General Knowledge</h3><p>Learn Something New</p></div>
-        <div class="card"><h3>Computer Science</h3><p>Technology and Coding</p></div>
-        <div class="card"><h3>Environmental Studies</h3><p>Nature and Environment</p></div>
-        <div class="card"><h3>Social Science</h3><p>Society and Culture</p></div>
-        <div class="card"><h3>Sociology</h3><p>Study of Society</p></div>
-        <div class="card"><h3>Psychology</h3><p>Mind and Behaviour</p></div>
-        <div class="card"><h3>Sanskrit</h3><p>Language Learning</p></div>
+        <div id="studyTools" class="study-tools" hidden>
+            <div class="study-card">
+                <h3>📝 My Notes</h3>
+                <textarea id="noteInput"
+                    placeholder="Write your notes here..."></textarea>
+                <button id="saveNote">Save Notes</button>
+                <p id="noteMessage" class="message"></p>
+            </div>
 
-    </div>
-</section>
-
-<section id="tasks">
-    <h2>My Daily Tasks</h2>
-
-    <div class="task-input">
-        <input type="text" id="taskInput"
-        placeholder="Enter your study task">
-
-        <button onclick="addTask()">Add Task</button>
-    </div>
-
-    <ul id="taskList"></ul>
-</section>
-
-<section id="progress">
-    <h2>My Progress</h2>
-    <p>Completed Tasks: <span id="completed">0</span></p>
-    <p>Total Tasks: <span id="total">0</span></p>
-
-    <div class="progress-bar">
-        <div id="progressFill"></div>
-    </div>
-
-    <p id="percentage">0% Completed</p>
-</section>
-
+            <div class="study-card">
+                <h3>✅ My Tasks</h3>
+                <div class="task-input">
+                    <input type="text" id="taskInput"
+                        placeholder="Enter your homework or task">
+                    <button id="addTask">Add Task</button>
+                </div>
+                <ul id="taskList"></ul>
+                <p id="taskSummary">0 tasks completed out of 0</p>
+            </div>
+        </div>
+    </section>
 </main>
 
 <footer>
-    <p>Made with care for better learning.</p>
+    <p>Made with care for every learner. 💜</p>
 </footer>
 
 <script src="study-script.js"></script>
-
 </body>
 </html>
