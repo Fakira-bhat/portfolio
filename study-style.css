@@ -372,6 +372,12 @@ footer {
     }
 }
 
+.card {
+    color: #49356B;
+    background-color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
 
 /* Reviews Section */
 
