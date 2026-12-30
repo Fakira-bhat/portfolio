@@ -364,3 +364,66 @@ document.addEventListener("DOMContentLoaded", function () {
     updateDashboard();
 
 });
+
+
+// Reviews
+
+let reviewName = document.getElementById("reviewName");
+let reviewRating = document.getElementById("reviewRating");
+let submitReview = document.getElementById("submitReview");
+let reviewStatus = document.getElementById("reviewStatus");
+let reviewList = document.getElementById("reviewList");
+
+// Show reviews
+async function showReviews() {
+
+    let reviews = await getDocs(collection(db, "reviews"));
+
+    reviewList.innerHTML = "";
+
+    reviews.forEach(function (item) {
+
+        let data = item.data();
+
+        let box = document.createElement("p");
+
+        box.textContent = data.name + " - " +
+            "⭐".repeat(data.rating);
+
+        reviewList.appendChild(box);
+    });
+}
+
+// Submit review
+submitReview.addEventListener("click", async function () {
+
+    let name = reviewName.value.trim();
+    let rating = Number(reviewRating.value);
+
+    if (name === "") {
+        reviewStatus.textContent = "Please enter your name.";
+        return;
+    }
+
+    try {
+
+        await addDoc(collection(db, "reviews"), {
+            name: name,
+            rating: rating
+        });
+
+        reviewStatus.textContent = "Thank you for your rating! 💜";
+
+        reviewName.value = "";
+
+        showReviews();
+
+    } catch (error) {
+
+        reviewStatus.textContent = "Something went wrong.";
+
+    }
+});
+
+showReviews();
+
