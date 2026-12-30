@@ -1,4 +1,26 @@
 
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB8xmYfI2bQZcZ1K35hDfTMRI7VUYgdFGw",
+    authDomain: "study-planner-6a25d.firebaseapp.com",
+    projectId: "study-planner-6a25d",
+    storageBucket: "study-planner-6a25d.firebasestorage.app",
+    messagingSenderId: "1046929728533",
+    appId: "1:104692972853:web:e45977a6f75a139b161a1c"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
 document.addEventListener("DOMContentLoaded", function () {
 
     // All subjects
