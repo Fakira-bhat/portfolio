@@ -379,6 +379,13 @@ footer {
     font-weight: bold;
 }
 
+.subject-container .card {
+    color: #49356B !important;
+    font-size: 18px !important;
+    font-weight: bold;
+    background: white;
+}
+
 /* Reviews Section */
 
 #reviews {
