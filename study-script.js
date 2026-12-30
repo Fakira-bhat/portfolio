@@ -1,187 +1,173 @@
 
 const subjects = [
-    ["Languages", [
-        "English", "English Grammar", "Urdu", "Hindi",
-        "Kashmiri", "Sanskrit", "Arabic", "French",
-        "Spanish", "Punjabi"
-    ]],
-
-    ["Mathematics & Science", [
-        "Mathematics", "Basic Mathematics", "Advanced Mathematics",
-        "Science", "Physics", "Chemistry", "Biology",
-        "Environmental Science", "General Science"
-    ]],
-
-    ["Social Studies", [
-        "History", "Geography", "Social Science",
-        "Political Science", "Civics", "Economics",
-        "Sociology", "Psychology", "Philosophy"
-    ]],
-
-    ["Education & General Studies", [
-        "Education", "Educational Psychology",
-        "General Knowledge (GK)", "General Studies",
-        "Current Affairs", "Moral Education",
-        "Value Education", "Religious Studies"
-    ]],
-
-    ["Commerce & Business", [
-        "Accountancy", "Business Studies",
-        "Business Mathematics", "Entrepreneurship",
-        "Statistics", "Commerce"
-    ]],
-
-    ["Computer & Technology", [
-        "Computer Science", "Computer Applications",
-        "Information Technology", "Coding",
-        "Web Development", "Artificial Intelligence"
-    ]],
-
-    ["Other Subjects", [
-        "Physical Education", "Home Science",
-        "Drawing & Art", "Music", "Environmental Studies",
-        "Agriculture", "Health Education"
-    ]]
+    {
+        name: "Languages",
+        list: ["English", "English Grammar", "Urdu", "Hindi", "Kashmiri", "Sanskrit", "Arabic", "French", "Punjabi"]
+    },
+    {
+        name: "Maths and Science",
+        list: ["Mathematics", "Basic Mathematics", "Science", "Physics", "Chemistry", "Biology", "Environmental Science"]
+    },
+    {
+        name: "Social Studies",
+        list: ["History", "Geography", "Social Science", "Political Science", "Civics", "Economics", "Sociology", "Psychology", "Philosophy"]
+    },
+    {
+        name: "Education and General Studies",
+        list: ["Education", "Educational Psychology", "General Knowledge (GK)", "General Studies", "Current Affairs", "Moral Education", "Value Education", "Religious Studies"]
+    },
+    {
+        name: "Commerce",
+        list: ["Accountancy", "Business Studies", "Statistics", "Commerce", "Entrepreneurship"]
+    },
+    {
+        name: "Computer and Technology",
+        list: ["Computer Science", "Computer Applications", "Information Technology", "Coding", "Web Development", "Artificial Intelligence"]
+    },
+    {
+        name: "Other Subjects",
+        list: ["Physical Education", "Home Science", "Drawing and Art", "Music", "Agriculture", "Health Education"]
+    }
 ];
 
-const container = document.getElementById("subjectContainer");
-const classSelect = document.getElementById("classSelect");
-const selectedSubject = document.getElementById("selectedSubject");
-const selectedClass = document.getElementById("selectedClass");
-const studyTools = document.getElementById("studyTools");
-const noteInput = document.getElementById("noteInput");
-const noteMessage = document.getElementById("noteMessage");
-const taskInput = document.getElementById("taskInput");
-const taskList = document.getElementById("taskList");
-const taskSummary = document.getElementById("taskSummary");
+const subjectBox = document.getElementById("subjectContainer");
+const classBox = document.getElementById("classSelect");
 
-let currentSubject = "";
-let currentClass = classSelect.value;
+let selectedSubject = "";
 let tasks = [];
 
-function createSubjectCards() {
-    container.innerHTML = "";
+// Show all subjects on the page
+function showSubjects() {
+    subjectBox.innerHTML = "";
 
-    subjects.forEach(group => {
+    subjects.forEach(function(group) {
         const heading = document.createElement("h3");
         heading.className = "category-heading";
-        heading.textContent = group[0];
-        container.appendChild(heading);
+        heading.textContent = group.name;
+        subjectBox.appendChild(heading);
 
-        group[1].forEach(subject => {
+        group.list.forEach(function(subject) {
             const card = document.createElement("div");
             card.className = "card";
 
-            const title = document.createElement("h3");
-            title.textContent = subject;
-
-            const description = document.createElement("p");
-            description.textContent = "Click to open notes and tasks";
-
-            card.appendChild(title);
-            card.appendChild(description);
+            card.innerHTML = `
+                <h3>${subject}</h3>
+                <p>Click to open your study space</p>
+            `;
 
             card.addEventListener("click", function() {
                 openSubject(subject);
             });
 
-            container.appendChild(card);
+            subjectBox.appendChild(card);
         });
     });
 }
 
-function getStorageKey(type) {
-    return "studyPlanner_" + currentClass + "_" +
-        currentSubject + "_" + type;
+// Keep each subject's data separate
+function getKey(type) {
+    return classBox.value + "_" + selectedSubject + "_" + type;
 }
 
+// Open the selected subject
 function openSubject(subject) {
-    currentSubject = subject;
-    currentClass = classSelect.value;
+    selectedSubject = subject;
 
-    selectedSubject.textContent = "📚 " + subject;
-    selectedClass.textContent =
-        "Your personal study space — " + currentClass;
+    document.getElementById("selectedSubject").textContent = subject;
+    document.getElementById("selectedClass").textContent =
+        "Your Study Space - " + classBox.value;
 
-    studyTools.hidden = false;
+    document.getElementById("studyTools").hidden = false;
 
-    const savedNote = localStorage.getItem(getStorageKey("notes"));
-    noteInput.value = savedNote || "";
-    noteMessage.textContent = "";
+    document.getElementById("noteInput").value =
+        localStorage.getItem(getKey("notes")) || "";
 
-    const savedTasks = localStorage.getItem(getStorageKey("tasks"));
-    tasks = savedTasks ? JSON.parse(savedTasks) : [];
+    document.getElementById("noteMessage").textContent = "";
 
-    renderTasks();
+    try {
+        tasks = JSON.parse(localStorage.getItem(getKey("tasks"))) || [];
+    } catch (error) {
+        tasks = [];
+    }
+
+    showTasks();
 
     document.getElementById("study-area").scrollIntoView({
         behavior: "smooth"
     });
 }
 
-function saveTasks() {
-    localStorage.setItem(
-        getStorageKey("tasks"),
-        JSON.stringify(tasks)
-    );
-}
+// Save notes
+document.getElementById("saveNote").addEventListener("click", function() {
+    if (selectedSubject === "") return;
 
-function saveNote() {
-    if (!currentSubject) return;
+    const note = document.getElementById("noteInput").value;
 
-    localStorage.setItem(
-        getStorageKey("notes"),
-        noteInput.value
-    );
+    localStorage.setItem(getKey("notes"), note);
 
-    noteMessage.textContent = "Your notes have been saved! 💜";
-}
+    document.getElementById("noteMessage").textContent =
+        "Notes saved successfully!";
+});
 
-function addTask() {
-    const text = taskInput.value.trim();
+// Add a new task
+document.getElementById("addTask").addEventListener("click", function() {
+    const input = document.getElementById("taskInput");
+    const taskName = input.value.trim();
 
-    if (!text || !currentSubject) {
-        alert("Please enter a task first.");
+    if (selectedSubject === "") {
+        alert("Please select a subject first!");
+        return;
+    }
+
+    if (taskName === "") {
+        alert("Please write a task first!");
         return;
     }
 
     tasks.push({
-        text: text,
-        completed: false
+        name: taskName,
+        done: false
     });
 
     saveTasks();
-    renderTasks();
+    showTasks();
 
-    taskInput.value = "";
+    input.value = "";
+});
+
+// Save tasks
+function saveTasks() {
+    localStorage.setItem(getKey("tasks"), JSON.stringify(tasks));
 }
 
-function renderTasks() {
+// Display tasks
+function showTasks() {
+    const taskList = document.getElementById("taskList");
     taskList.innerHTML = "";
 
-    tasks.forEach((task, index) => {
-        const li = document.createElement("li");
+    tasks.forEach(function(task, index) {
+        const item = document.createElement("li");
 
-        const span = document.createElement("span");
-        span.className = "task-text";
-        span.textContent = task.text;
+        const name = document.createElement("span");
+        name.textContent = task.name;
+        name.className = "task-text";
 
-        if (task.completed) {
-            span.classList.add("done");
+        if (task.done) {
+            name.classList.add("done");
         }
 
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
+        const buttons = document.createElement("div");
+        buttons.className = "task-actions";
 
-        const completeButton = document.createElement("button");
-        completeButton.textContent =
-            task.completed ? "Completed" : "Complete";
-        completeButton.disabled = task.completed;
+        const doneButton = document.createElement("button");
+        doneButton.textContent = task.done ? "Done" : "Complete";
 
-        completeButton.addEventListener("click", function() {
-            tasks[index].completed = true;
+        doneButton.disabled = task.done;
+
+        doneButton.addEventListener("click", function() {
+            tasks[index].done = true;
             saveTasks();
-            renderTasks();
+            showTasks();
         });
 
         const deleteButton = document.createElement("button");
@@ -190,33 +176,32 @@ function renderTasks() {
         deleteButton.addEventListener("click", function() {
             tasks.splice(index, 1);
             saveTasks();
-            renderTasks();
+            showTasks();
         });
 
-        actions.appendChild(completeButton);
-        actions.appendChild(deleteButton);
+        buttons.appendChild(doneButton);
+        buttons.appendChild(deleteButton);
 
-        li.appendChild(span);
-        li.appendChild(actions);
+        item.appendChild(name);
+        item.appendChild(buttons);
 
-        taskList.appendChild(li);
+        taskList.appendChild(item);
     });
 
-    const completed = tasks.filter(task => task.completed).length;
+    const completed = tasks.filter(function(task) {
+        return task.done;
+    }).length;
 
-    taskSummary.textContent =
-        completed + " tasks completed out of " + tasks.length;
+    document.getElementById("taskSummary").textContent =
+        completed + " completed out of " + tasks.length + " tasks";
 }
 
-document.getElementById("saveNote").addEventListener("click", saveNote);
-document.getElementById("addTask").addEventListener("click", addTask);
-
-classSelect.addEventListener("change", function() {
-    currentClass = classSelect.value;
-
-    if (currentSubject) {
-        openSubject(currentSubject);
+// Change class
+classBox.addEventListener("change", function() {
+    if (selectedSubject !== "") {
+        openSubject(selectedSubject);
     }
 });
 
-createSubjectCards();
+// Start the website
+showSubjects();
