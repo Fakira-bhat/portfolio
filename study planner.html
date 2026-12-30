@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Study Planner</title>
+    <link rel="stylesheet" href="study-style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>My Study Planner</h1>
+        <p>Plan your day, achieve your goals!</p>
+    </header>
+
+    <main>
+
+        <section class="welcome">
+            <h2>Welcome, Student!</h2>
+            <p>Make today a productive day.</p>
+        </section>
+
+        <section class="subjects">
+            <h2>My Subjects</h2>
+
+            <div class="subject-card">
+                <h3>Computer Science</h3>
+                <p>Learn something new today.</p>
+            </div>
+
+            <div class="subject-card">
+                <h3>Mathematics</h3>
+                <p>Practice and improve your skills.</p>
+            </div>
+
+            <div class="subject-card">
+                <h3>English</h3>
+                <p>Keep learning every day.</p>
+            </div>
+        </section>
+
+        <section class="tasks">
+            <h2>My Daily Tasks</h2>
+
+            <input type="text" id="taskInput"
+            placeholder="Enter your study task">
+
+            <button onclick="addTask()">Add Task</button>
+
+            <ul id="taskList"></ul>
+        </section>
+
+    </main>
+
+    <script src="study-script.js"></script>
+
+</body>
+</html>
