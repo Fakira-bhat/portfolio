@@ -220,9 +220,3 @@ classSelect.addEventListener("change", function() {
 });
 
 createSubjectCards();
-
-console.log("Study Planner JavaScript is working!");
-
-document.getElementById("subjects").scrollIntoView({
-    behavior: "smooth"
-});
