@@ -387,7 +387,8 @@ async function showReviews() {
         let box = document.createElement("p");
 
         box.textContent = data.name + " - " +
-            "⭐".repeat(data.rating);
+    "⭐".repeat(data.rating) + " - " +
+    (data.message || "");
 
         reviewList.appendChild(box);
     });
