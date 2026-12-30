@@ -381,9 +381,13 @@ footer {
 
 .subject-container .card {
     color: #49356B !important;
+    background-color: white !important;
     font-size: 18px !important;
-    font-weight: bold;
-    background: white;
+    font-weight: bold !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    -webkit-text-fill-color: #49356B !important;
 }
 
 /* Reviews Section */
