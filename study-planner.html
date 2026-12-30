@@ -114,5 +114,40 @@
 </footer>
 
 <script src="study-script.js"></script>
+     
+    
+<!-- Reviews Section -->
+<section id="reviews">
+    <h2>Reviews & Feedback 💜</h2>
+
+    <p>Share your experience with our Study Planner!</p>
+
+    <input
+        type="text"
+        id="reviewName"
+        placeholder="Your name"
+        maxlength="40"
+    >
+
+    <select id="reviewRating">
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+        <option value="2">⭐⭐</option>
+        <option value="1">⭐</option>
+    </select>
+
+    <textarea
+        id="reviewMessage"
+        placeholder="Write your review..."
+        maxlength="500"
+    ></textarea>
+
+    <button id="submitReview">Submit Review</button>
+
+    <p id="reviewStatus"></p>
+
+    <div id="reviewList"></div>
+</section>
 </body>
 </html>
