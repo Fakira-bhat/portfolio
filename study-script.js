@@ -365,13 +365,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 
-.card {
-    color: #49356B;
-    background-color: white;
-    font-size: 18px;
-    font-weight: bold;
-}
-
 // Reviews
 
 let reviewName = document.getElementById("reviewName");
