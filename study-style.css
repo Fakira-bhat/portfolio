@@ -371,3 +371,54 @@ footer {
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Reviews Section */
+
+#reviews {
+    background-color: #F3EDFF;
+    padding: 30px 20px;
+    margin: 30px auto;
+    max-width: 700px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+#reviews h2 {
+    color: #7046A5;
+    font-size: 28px;
+}
+
+#reviews p {
+    color: #594477;
+}
+
+#reviewName,
+#reviewRating,
+#reviewMessage {
+    width: 90%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #C8B5E8;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+#reviewMessage {
+    min-height: 100px;
+}
+
+#submitReview {
+    background-color: #8055B8;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#reviewList {
+    margin-top: 20px;
+    text-align: left;
+}
+
