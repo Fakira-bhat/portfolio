@@ -1,207 +1,344 @@
 
-const subjects = [
-    {
-        name: "Languages",
-        list: ["English", "English Grammar", "Urdu", "Hindi", "Kashmiri", "Sanskrit", "Arabic", "French", "Punjabi"]
-    },
-    {
-        name: "Maths and Science",
-        list: ["Mathematics", "Basic Mathematics", "Science", "Physics", "Chemistry", "Biology", "Environmental Science"]
-    },
-    {
-        name: "Social Studies",
-        list: ["History", "Geography", "Social Science", "Political Science", "Civics", "Economics", "Sociology", "Psychology", "Philosophy"]
-    },
-    {
-        name: "Education and General Studies",
-        list: ["Education", "Educational Psychology", "General Knowledge (GK)", "General Studies", "Current Affairs", "Moral Education", "Value Education", "Religious Studies"]
-    },
-    {
-        name: "Commerce",
-        list: ["Accountancy", "Business Studies", "Statistics", "Commerce", "Entrepreneurship"]
-    },
-    {
-        name: "Computer and Technology",
-        list: ["Computer Science", "Computer Applications", "Information Technology", "Coding", "Web Development", "Artificial Intelligence"]
-    },
-    {
-        name: "Other Subjects",
-        list: ["Physical Education", "Home Science", "Drawing and Art", "Music", "Agriculture", "Health Education"]
-    }
-];
+document.addEventListener("DOMContentLoaded", function () {
 
-const subjectBox = document.getElementById("subjectContainer");
-const classBox = document.getElementById("classSelect");
+    // All subjects
+    const subjects = [
+        ["Languages", [
+            "English", "English Grammar", "Urdu", "Hindi",
+            "Kashmiri", "Sanskrit", "Arabic", "French",
+            "Spanish", "Punjabi"
+        ]],
 
-let selectedSubject = "";
-let tasks = [];
+        ["Science", [
+            "General Science", "Physics", "Chemistry",
+            "Biology", "Environmental Science"
+        ]],
 
-// Show all subjects on the page
-function showSubjects() {
-    subjectBox.innerHTML = "";
+        ["Mathematics", [
+            "Mathematics", "Basic Maths", "Algebra",
+            "Geometry", "Statistics"
+        ]],
 
-    subjects.forEach(function(group) {
-        const heading = document.createElement("h3");
-        heading.className = "category-heading";
-        heading.textContent = group.name;
-        subjectBox.appendChild(heading);
+        ["Social Studies", [
+            "History", "Geography", "Political Science",
+            "Civics", "Economics"
+        ]],
 
-        group.list.forEach(function(subject) {
-            const card = document.createElement("div");
-            card.className = "card";
+        ["Computer", [
+            "Computer Science", "Information Technology",
+            "Coding", "Web Development"
+        ]],
 
-            card.innerHTML = `
-                <h3>${subject}</h3>
-                <p>Click to open your study space</p>
-            `;
+        ["Other Subjects", [
+            "General Knowledge", "Moral Education",
+            "Art", "Drawing", "Physical Education"
+        ]]
+    ];
 
-            card.addEventListener("click", function() {
-                openSubject(subject);
-            });
+    const classBox = document.getElementById("classSelect");
+    const subjectContainer = document.getElementById("subjectContainer");
 
-            subjectBox.appendChild(card);
-        });
-    });
-}
+    const selectedSubject = document.getElementById("selectedSubject");
+    const selectedClass = document.getElementById("selectedClass");
+    const studyTools = document.getElementById("studyTools");
 
-// Keep each subject's data separate
-function getKey(type) {
-    return classBox.value + "_" + selectedSubject + "_" + type;
-}
+    const noteInput = document.getElementById("noteInput");
+    const saveNote = document.getElementById("saveNote");
+    const noteMessage = document.getElementById("noteMessage");
 
-// Open the selected subject
-function openSubject(subject) {
-    selectedSubject = subject;
-
-    document.getElementById("selectedSubject").textContent = subject;
-    document.getElementById("selectedClass").textContent =
-        "Your Study Space - " + classBox.value;
-
-    document.getElementById("studyTools").hidden = false;
-
-    document.getElementById("noteInput").value =
-        localStorage.getItem(getKey("notes")) || "";
-
-    document.getElementById("noteMessage").textContent = "";
-
-    try {
-        tasks = JSON.parse(localStorage.getItem(getKey("tasks"))) || [];
-    } catch (error) {
-        tasks = [];
-    }
-
-    showTasks();
-
-    document.getElementById("study-area").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-
-// Save notes
-document.getElementById("saveNote").addEventListener("click", function() {
-    if (selectedSubject === "") return;
-
-    const note = document.getElementById("noteInput").value;
-
-    localStorage.setItem(getKey("notes"), note);
-
-    document.getElementById("noteMessage").textContent =
-        "Notes saved successfully!";
-});
-
-// Add a new task
-document.getElementById("addTask").addEventListener("click", function() {
-    const input = document.getElementById("taskInput");
-    const taskName = input.value.trim();
-
-    if (selectedSubject === "") {
-        alert("Please select a subject first!");
-        return;
-    }
-
-    if (taskName === "") {
-        alert("Please write a task first!");
-        return;
-    }
-
-    tasks.push({
-        name: taskName,
-        done: false
-    });
-
-    saveTasks();
-    showTasks();
-
-    input.value = "";
-});
-
-// Save tasks
-function saveTasks() {
-    localStorage.setItem(getKey("tasks"), JSON.stringify(tasks));
-}
-
-// Display tasks
-function showTasks() {
+    const taskInput = document.getElementById("taskInput");
+    const addTask = document.getElementById("addTask");
     const taskList = document.getElementById("taskList");
-    taskList.innerHTML = "";
+    const taskSummary = document.getElementById("taskSummary");
 
-    tasks.forEach(function(task, index) {
-        const item = document.createElement("li");
+    let currentSubject = "";
 
-        const name = document.createElement("span");
-        name.textContent = task.name;
-        name.className = "task-text";
+    // Make a storage key
+    function getKey(type) {
+        return classBox.value + "_" + currentSubject + "_" + type;
+    }
 
-        if (task.done) {
-            name.classList.add("done");
+    // Show all subjects
+    function showSubjects() {
+        subjectContainer.innerHTML = "";
+
+        subjects.forEach(function (category) {
+
+            let heading = document.createElement("h3");
+            heading.className = "category-heading";
+            heading.textContent = category[0];
+
+            subjectContainer.appendChild(heading);
+
+            category[1].forEach(function (subject) {
+
+                let card = document.createElement("button");
+                card.className = "card";
+                card.textContent = subject;
+
+                card.addEventListener("click", function () {
+                    openSubject(subject);
+                });
+
+                subjectContainer.appendChild(card);
+            });
+        });
+    }
+
+    // Open selected subject
+    function openSubject(subject) {
+        currentSubject = subject;
+
+        selectedSubject.textContent = subject + " Study Space";
+        selectedClass.textContent = classBox.value;
+
+        studyTools.hidden = false;
+
+        noteInput.value = localStorage.getItem(getKey("notes")) || "";
+
+        noteMessage.textContent = "";
+
+        showTasks();
+        updateDashboard();
+
+        document.getElementById("study-area").scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+
+    // Save notes
+    saveNote.addEventListener("click", function () {
+
+        if (currentSubject === "") {
+            return;
         }
 
-        const buttons = document.createElement("div");
-        buttons.className = "task-actions";
+        localStorage.setItem(getKey("notes"), noteInput.value);
 
-        const doneButton = document.createElement("button");
-        doneButton.textContent = task.done ? "Done" : "Complete";
-
-        doneButton.disabled = task.done;
-
-        doneButton.addEventListener("click", function() {
-            tasks[index].done = true;
-            saveTasks();
-            showTasks();
-        });
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-
-        deleteButton.addEventListener("click", function() {
-            tasks.splice(index, 1);
-            saveTasks();
-            showTasks();
-        });
-
-        buttons.appendChild(doneButton);
-        buttons.appendChild(deleteButton);
-
-        item.appendChild(name);
-        item.appendChild(buttons);
-
-        taskList.appendChild(item);
+        noteMessage.textContent = "Notes saved successfully! 💜";
     });
 
-    const completed = tasks.filter(function(task) {
-        return task.done;
-    }).length;
+    // Add a new task
+    addTask.addEventListener("click", function () {
 
-    document.getElementById("taskSummary").textContent =
-        completed + " completed out of " + tasks.length + " tasks";
-}
+        if (currentSubject === "") {
+            alert("Please select a subject first.");
+            return;
+        }
 
-// Change class
-classBox.addEventListener("change", function() {
-    if (selectedSubject !== "") {
-        openSubject(selectedSubject);
+        let taskName = taskInput.value.trim();
+
+        if (taskName === "") {
+            alert("Please enter a task.");
+            return;
+        }
+
+        let tasks = JSON.parse(localStorage.getItem(getKey("tasks"))) || [];
+
+        let newTask = {
+            name: taskName,
+            completed: false,
+            createdAt: new Date().toISOString(),
+            completedAt: ""
+        };
+
+        tasks.push(newTask);
+
+        localStorage.setItem(getKey("tasks"), JSON.stringify(tasks));
+
+        taskInput.value = "";
+
+        showTasks();
+        updateDashboard();
+    });
+
+    // Save tasks
+    function saveTasks(tasks) {
+        localStorage.setItem(getKey("tasks"), JSON.stringify(tasks));
     }
-});
 
-// Start the website
-showSubjects();
+    // Show tasks
+    function showTasks() {
+
+        taskList.innerHTML = "";
+
+        let tasks = JSON.parse(localStorage.getItem(getKey("tasks"))) || [];
+
+        let completed = 0;
+
+        tasks.forEach(function (task, index) {
+
+            let li = document.createElement("li");
+
+            let taskText = document.createElement("span");
+            taskText.textContent = task.name;
+
+            if (task.completed) {
+                taskText.style.textDecoration = "line-through";
+                completed++;
+            }
+
+            let completeButton = document.createElement("button");
+            completeButton.textContent = task.completed ? "Completed" : "Complete";
+
+            completeButton.addEventListener("click", function () {
+
+                if (!task.completed) {
+                    task.completed = true;
+                    task.completedAt = new Date().toISOString();
+                }
+
+                saveTasks(tasks);
+                showTasks();
+                updateDashboard();
+            });
+
+            let deleteButton = document.createElement("button");
+            deleteButton.textContent = "Delete";
+
+            deleteButton.addEventListener("click", function () {
+
+                tasks.splice(index, 1);
+
+                saveTasks(tasks);
+                showTasks();
+                updateDashboard();
+            });
+
+            li.appendChild(taskText);
+            li.appendChild(completeButton);
+            li.appendChild(deleteButton);
+
+            taskList.appendChild(li);
+        });
+
+        taskSummary.textContent =
+            completed + " tasks completed out of " + tasks.length;
+    }
+
+    // Get all tasks from storage
+    function getAllTasks() {
+
+        let allTasks = [];
+
+        for (let i = 0; i < localStorage.length; i++) {
+
+            let key = localStorage.key(i);
+
+            if (key.endsWith("_tasks")) {
+
+                let tasks = JSON.parse(localStorage.getItem(key)) || [];
+
+                tasks.forEach(function (task) {
+                    allTasks.push(task);
+                });
+            }
+        }
+
+        return allTasks;
+    }
+
+    // Update dashboard
+    function updateDashboard() {
+
+        let tasks = getAllTasks();
+
+        let total = tasks.length;
+        let completed = 0;
+
+        tasks.forEach(function (task) {
+            if (task.completed) {
+                completed++;
+            }
+        });
+
+        let pending = total - completed;
+
+        document.getElementById("totalTasks").textContent = total;
+        document.getElementById("completedTasks").textContent = completed;
+        document.getElementById("pendingTasks").textContent = pending;
+
+        showWeeklyGraph(tasks);
+    }
+
+    // Show weekly graph
+    function showWeeklyGraph(tasks) {
+
+        let graph = document.getElementById("weeklyGraph");
+
+        graph.innerHTML = "";
+
+        let days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+        let dailyCount = [0, 0, 0, 0, 0, 0, 0];
+
+        let today = new Date();
+        let monday = new Date(today);
+
+        let dayNumber = today.getDay();
+
+        if (dayNumber === 0) {
+            dayNumber = 7;
+        }
+
+        monday.setDate(today.getDate() - dayNumber + 1);
+        monday.setHours(0, 0, 0, 0);
+
+        tasks.forEach(function (task) {
+
+            if (task.completedAt) {
+
+                let date = new Date(task.completedAt);
+
+                let difference = Math.floor(
+                    (date - monday) / (1000 * 60 * 60 * 24)
+                );
+
+                if (difference >= 0 && difference < 7) {
+                    dailyCount[difference]++;
+                }
+            }
+        });
+
+        let highest = Math.max(...dailyCount, 1);
+
+        days.forEach(function (day, index) {
+
+            let dayBox = document.createElement("div");
+            dayBox.className = "graph-day";
+
+            let bar = document.createElement("div");
+            bar.className = "graph-bar";
+
+            let height = (dailyCount[index] / highest) * 100;
+
+            bar.style.height = height + "%";
+
+            let number = document.createElement("span");
+            number.textContent = dailyCount[index];
+
+            let dayName = document.createElement("span");
+            dayName.textContent = day;
+
+            dayBox.appendChild(number);
+            dayBox.appendChild(bar);
+            dayBox.appendChild(dayName);
+
+            graph.appendChild(dayBox);
+        });
+    }
+
+    // Change class
+    classBox.addEventListener("change", function () {
+
+        if (currentSubject !== "") {
+            openSubject(currentSubject);
+        } else {
+            updateDashboard();
+        }
+    });
+
+    // Start the planner
+    showSubjects();
+    updateDashboard();
+
+});
