@@ -406,10 +406,18 @@ submitReview.addEventListener("click", async function () {
 
     try {
 
-        await addDoc(collection(db, "reviews"), {
-            name: name,
-            rating: rating
-        });
+        let message = document.getElementById("reviewMessage").value.trim();
+
+if (message === "") {
+    reviewStatus.textContent = "Please write your review.";
+    return;
+}
+
+await addDoc(collection(db, "reviews"), {
+    name: name,
+    rating: rating,
+    message: message
+});
 
         reviewStatus.textContent = "Thank you for your rating! 💜";
 
